@@ -3,7 +3,7 @@ from predict import predict
 
 # Page configuration
 st.set_page_config(
-    page_title="Iris Bloom | Species Predictor",
+    page_title="Iris Bloom Species Predictor test",
     page_icon="🌸",
     layout="centered"
 )
