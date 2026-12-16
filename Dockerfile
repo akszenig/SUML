@@ -7,9 +7,8 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
+# app/ includes model.joblib and model_meta.json from train_model.py
 COPY app/ ./app/
-
-COPY model.joblib .
 
 EXPOSE 8501
 

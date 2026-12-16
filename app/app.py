@@ -1,5 +1,12 @@
+import os
+
 import streamlit as st
-from predict import predict
+from predict import load_meta, predict
+
+# 127.0.0.1 rather than "localhost": on macOS, localhost can resolve to IPv6,
+# where AirPlay Receiver (also port 5000) answers instead of MLflow.
+MLFLOW_UI_URL = os.environ.get("MLFLOW_UI_URL", "http://127.0.0.1:5000")
+meta = load_meta()
 
 # Page configuration
 st.set_page_config(
@@ -134,7 +141,7 @@ st.markdown("""
 
 
 # Hero section
-st.markdown("""
+st.markdown(f"""
 <div class="hero">
     <div class="hero-label">
         🌸 IRIS PREDICTOR
@@ -146,7 +153,7 @@ st.markdown("""
         machine learning identify the iris species.
     </p>
     <span class="model-badge">
-        ✦ Powered by Logistic Regression
+        ✦ Powered by {meta["best_model"]}
     </span>
 </div>
 """, unsafe_allow_html=True)
@@ -227,17 +234,24 @@ if submitted:
         <div class="result-description">
             This species was predicted using your
             flower measurements and a trained
-            Logistic Regression classifier.
+            {meta["best_model"]} classifier.
         </div>
     </div>
     """, unsafe_allow_html=True)
 
 
-# Footer
-st.markdown("""
+# Footer: summary of app/model_meta.json (no retraining here)
+st.markdown(f"""
 <div class="footer">
+    Version: {meta["version"]}
+    · Best model: {meta["best_model"]}
+    · MLflow run: <code>{meta["mlflow_run_id"]}</code>
+    · Accuracy: {meta["metrics"]["accuracy"]:.3f}
+    <br>
+    <a href="{MLFLOW_UI_URL}" target="_blank">Open MLflow UI</a>
+    <br><br>
     IRIS BLOOM · Machine Learning Project
     <br>
-    Built with Python, Scikit-learn & Streamlit
+    Built with Python, Scikit-learn, MLflow & Streamlit
 </div>
 """, unsafe_allow_html=True)
