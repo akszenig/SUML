@@ -8,6 +8,14 @@ from predict import load_meta, predict
 MLFLOW_UI_URL = os.environ.get("MLFLOW_UI_URL", "http://127.0.0.1:5000")
 meta = load_meta()
 
+# Open the experiment's runs in "Model training" mode; MLflow 3 otherwise
+# starts in GenAI mode, which shows an empty tracing page instead of runs.
+if "mlflow_experiment_id" in meta:
+    MLFLOW_RUNS_URL = (f"{MLFLOW_UI_URL}/#/experiments/{meta['mlflow_experiment_id']}"
+                       "/runs?workflowType=machine_learning")
+else:
+    MLFLOW_RUNS_URL = f"{MLFLOW_UI_URL}/#/experiments?workflowType=machine_learning"
+
 # Page configuration
 st.set_page_config(
     page_title="Iris Bloom Species Predictor test",
@@ -248,7 +256,7 @@ st.markdown(f"""
     · MLflow run: <code>{meta["mlflow_run_id"]}</code>
     · Accuracy: {meta["metrics"]["accuracy"]:.3f}
     <br>
-    <a href="{MLFLOW_UI_URL}" target="_blank">Open MLflow UI</a>
+    <a href="{MLFLOW_RUNS_URL}" target="_blank">Open MLflow UI</a>
     <br><br>
     IRIS BLOOM · Machine Learning Project
     <br>

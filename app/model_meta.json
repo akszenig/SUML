@@ -15,9 +15,10 @@
     "recall_macro": 0.9333,
     "roc_auc_ovr_macro": 0.9983
   },
-  "mlflow_run_id": "9687e30f1b7f4911866e747470a9773e",
+  "mlflow_run_id": "a9482d05de0540868b23483f30023126",
   "mlflow_experiment": "iris-model-zoo",
+  "mlflow_experiment_id": "1",
   "registered_model": "IrisModel",
-  "registry_version": 3,
+  "registry_version": 4,
   "version": "v1.0.0"
 }

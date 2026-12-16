@@ -141,7 +141,7 @@ def main():
     print(f"Split: train={len(X_train)}, validation={len(X_val)}, test={len(X_test)}")
 
     mlflow.set_tracking_uri(TRACKING_URI)
-    mlflow.set_experiment(EXPERIMENT_NAME)
+    experiment = mlflow.set_experiment(EXPERIMENT_NAME)
     print(f"Tracking URI: {TRACKING_URI} | experiment: {EXPERIMENT_NAME}\n")
 
     results = []
@@ -236,6 +236,7 @@ def main():
         "test_metrics": {k: round(v, 4) for k, v in test_metrics.items()},
         "mlflow_run_id": best["run_id"],
         "mlflow_experiment": EXPERIMENT_NAME,
+        "mlflow_experiment_id": experiment.experiment_id,
         "registered_model": REGISTERED_MODEL_NAME,
         "registry_version": int(registered.version),
         "version": PROJECT_VERSION,
