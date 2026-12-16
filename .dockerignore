@@ -7,3 +7,6 @@ __pycache__/
 .env
 *.log
 *.ipynb
+mlflow.db
+mlruns/
+mlartifacts/
